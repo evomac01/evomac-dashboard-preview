@@ -35,3 +35,5 @@
  #reportDetailDialog{margin:0!important;padding:10mm!important;box-sizing:border-box!important;break-inside:avoid!important;page-break-inside:avoid!important}
  #reportDetailDialog .profile-history,#reportDetailDialog .notice,#reportDetailDialog .profile-grid{break-inside:avoid!important;page-break-inside:avoid!important}
 }
+
+.level-assessment-panel{margin-top:22px}.level-assessment-panel .full-span{grid-column:1/-1}.level-safety-check{display:flex;align-items:flex-start;gap:10px;margin:18px 0;color:#e7e2dc;font-size:13px}.level-safety-check input{accent-color:#f58220;width:17px;height:17px;flex:0 0 auto}.level-recommendation{margin:18px 0}.level-assessment-panel select,.level-assessment-panel textarea{width:100%}
