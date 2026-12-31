@@ -94,6 +94,26 @@
 </form><p id="evaluationMessage" class="muted" aria-live="polite"></p></div>
 <div class="panel athlete-panel"><div class="panel-heading"><div><p class="eyebrow">RIWAYAT PEMBINAAN</p><h3>Evaluasi atlet terpilih</h3></div></div>
 <div class="table-wrap"><table class="athlete-table"><thead><tr><th>Tanggal</th><th>Teknik</th><th>Disiplin</th><th>Fokus & rekomendasi</th></tr></thead><tbody id="evaluationRows"><tr><td colspan="4">Pilih atlet untuk melihat evaluasi.</td></tr></tbody></table></div></div>
+
+<div class="panel athlete-panel level-assessment-panel">
+<div class="panel-heading"><div><p class="eyebrow">PENILAIAN TERSTRUKTUR</p><h3>Penilaian Level Atlet</h3><p class="muted">Isi skala 1–4 berdasarkan pengamatan pelatih pada tanggal penilaian.</p></div></div>
+<form id="levelAssessmentForm">
+<div class="athlete-form-grid">
+<label>Atlet *<select id="levelAssessmentAthlete" required><option value="">Memuat atlet…</option></select></label>
+<label>Tanggal penilaian *<input name="assessed_at" type="date" required></label>
+<label>Teknik <select name="technique_score" required><option value="">Pilih nilai</option><option value="1">1 · Perlu bimbingan intensif</option><option value="2">2 · Mulai berkembang</option><option value="3">3 · Konsisten</option><option value="4">4 · Mandiri dan stabil</option></select></label>
+<label>Kedisiplinan <select name="discipline_score" required><option value="">Pilih nilai</option><option value="1">1 · Perlu bimbingan intensif</option><option value="2">2 · Mulai berkembang</option><option value="3">3 · Konsisten</option><option value="4">4 · Mandiri dan stabil</option></select></label>
+<label>Fokus <select name="focus_score" required><option value="">Pilih nilai</option><option value="1">1 · Perlu bimbingan intensif</option><option value="2">2 · Mulai berkembang</option><option value="3">3 · Konsisten</option><option value="4">4 · Mandiri dan stabil</option></select></label>
+<label>Konsistensi <select name="consistency_score" required><option value="">Pilih nilai</option><option value="1">1 · Perlu bimbingan intensif</option><option value="2">2 · Mulai berkembang</option><option value="3">3 · Konsisten</option><option value="4">4 · Mandiri dan stabil</option></select></label>
+<label class="full-span">Catatan pengamatan<textarea name="notes" rows="3" placeholder="Catatan kemampuan, hal yang perlu diperbaiki, dan materi berikutnya…"></textarea></label>
+</div>
+<label class="level-safety-check"><input type="checkbox" name="safety_confirmed"> Saya menyatakan atlet telah menguasai aspek keselamatan untuk materi level berikutnya.</label>
+<div class="dialog-actions"><button class="primary-button" type="submit">Simpan Penilaian</button></div>
+</form>
+<p id="levelAssessmentMessage" class="muted" aria-live="polite"></p>
+<div id="levelRecommendation" class="notice level-recommendation"><span class="notice-icon">i</span><div><b>Rekomendasi kenaikan level</b><p>Pilih atlet untuk melihat hasil penilaian dan rekomendasi.</p></div></div>
+<div class="table-wrap"><table class="athlete-table"><thead><tr><th>Tanggal</th><th>Teknik</th><th>Disiplin</th><th>Fokus</th><th>Konsistensi</th><th>Keselamatan</th><th>Catatan</th></tr></thead><tbody id="levelAssessmentRows"><tr><td colspan="7">Pilih atlet untuk melihat riwayat penilaian.</td></tr></tbody></table></div>
+</div>
 </section>
 <section class="content" id="coaches" hidden>
 <div class="welcome-row"><div><p class="eyebrow orange">MANAJEMEN AKUN</p><h2>Pelatih & Pengguna<span class="orange">.</span></h2><p class="muted">Hubungkan satu akun orang tua dengan satu atau beberapa atlet.</p></div></div>
@@ -110,4 +130,4 @@
 <div class="panel athlete-panel"><div class="panel-heading"><div><p class="eyebrow">DAFTAR HUBUNGAN</p><h3>Akun orang tua dan anak</h3></div><button class="small-action" id="reloadParentLinks" type="button">Muat ulang</button></div>
 <div class="table-wrap"><table class="athlete-table"><thead><tr><th>Orang tua</th><th>Email akun</th><th>Nama atlet</th><th>Hubungan</th><th>Aksi</th></tr></thead><tbody id="parentLinkRows"><tr><td colspan="5">Memuat hubungan…</td></tr></tbody></table></div></div>
 </section>
-</main></div><script defer src="./assets/scoring.js?v=20261231-1"></script><script defer src="./assets/reports.js?v=20261231-7"></script><script defer src="./assets/parent-links.js?v=20261231-1"></script><script defer src="./assets/evaluations.js?v=20261231-1"></script></body></html>
+</main></div><script defer src="./assets/scoring.js?v=20261231-1"></script><script defer src="./assets/reports.js?v=20261231-7"></script><script defer src="./assets/parent-links.js?v=20261231-1"></script><script defer src="./assets/evaluations.js?v=20261231-1"></script><script defer src="./assets/level-assessments.js?v=20261231-1"></script></body></html>
