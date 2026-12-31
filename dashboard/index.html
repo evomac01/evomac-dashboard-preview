@@ -54,6 +54,14 @@
 <div class="dialog-actions"><button class="primary-button" type="submit">Simpan sebagai Draft</button></div>
 </form><p id="reportPublishMessage" class="muted" aria-live="polite"></p>
 </div>
+<dialog id="reportDetailDialog" class="athlete-dialog profile-dialog">
+<div class="dialog-head"><div><p class="eyebrow orange">RAPOR PERKEMBANGAN ATLET</p><h3 id="reportDetailTitle">Detail Rapor</h3><p class="muted" id="reportDetailPeriod"></p></div><button type="button" class="small-action" id="closeReportDetail">Tutup</button></div>
+<div class="notice"><span class="notice-icon">i</span><div><b>Ringkasan perkembangan</b><p id="reportDetailSummary">—</p></div></div>
+<div class="profile-grid" id="reportDetailMetrics"></div>
+<div class="profile-history"><p class="eyebrow orange">GRAFIK PERKEMBANGAN SKOR</p><div id="reportScoreChart" class="report-chart muted">Belum ada data skor pada periode ini.</div></div>
+<div class="profile-history"><p class="eyebrow orange">RIWAYAT KEHADIRAN</p><div id="reportAttendanceHistory" class="muted">Memuat kehadiran…</div></div>
+<div class="profile-history"><p class="eyebrow orange">PENCAPAIAN</p><div id="reportDetailAchievements" class="muted">—</div></div>
+</dialog>
 <div class="panel athlete-panel">
 <div class="panel-heading"><div><p class="eyebrow">ARSIP RAPOR</p><h3>Rapor tersimpan</h3></div><button class="small-action" id="reloadReportArchive" type="button">Muat ulang</button></div>
 <div class="table-wrap"><table class="athlete-table"><thead><tr><th>Atlet</th><th>Periode</th><th>Ringkasan</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="reportArchiveRows"><tr><td colspan="5">Memuat arsip rapor…</td></tr></tbody></table></div>
