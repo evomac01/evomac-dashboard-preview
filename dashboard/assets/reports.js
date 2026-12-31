@@ -11,7 +11,7 @@
   if(!sb()){say('Koneksi database belum siap.');return}
   say('Mengambil data kehadiran dan skor…');
   const [athletes,scores,attendance]=await Promise.all([
-   sb().from('athletes').select('id,athlete_code,full_name,membership_status').order('full_name'),
+   sb().from('athletes').select('id,athlete_code,full_name,membership_status,school,training_group,level,birth_date').order('full_name'),
    sb().from('arrow_scores').select('athlete_id,total_score'),
    sb().from('attendance').select('athlete_id,status')
   ]);
@@ -61,11 +61,20 @@
    const bars=scoreRows.map((x,i)=>{const day=x.training_sessions?.session_date||'Sesi '+(i+1),pct=Math.max(0,Math.min(100,Number(x.total_score)/60*100));return '<div class="report-bar-row"><span>'+esc(day)+'</span><div class="report-bar-track"><div class="report-bar-fill" style="width:'+pct+'%"></div></div><b>'+x.total_score+'/60</b></div>'}).join('');
    document.getElementById('reportScoreChart').innerHTML=bars;
   }
+  const avgScore=scoreRows.length?scoreRows.reduce((sum,x)=>sum+Number(x.total_score||0),0)/scoreRows.length:null;
+  const maxScore=scoreRows.length?Math.max(...scoreRows.map(x=>Number(x.total_score||0))):null;
+  const attRows=attendance.data||[];
+  const presentCount=attRows.filter(x=>x.status==='present').length;
+  const attendancePct=attRows.length?Math.round(presentCount/attRows.length*100):null;
+  document.getElementById('reportDetailMetrics').innerHTML=[
+   ['ID Atlet',a?.athlete_code||'—'],['Kelompok latihan',a?.training_group||'—'],['Level panahan',a?.level||'—'],['Asal sekolah',a?.school||'—'],
+   ['Sesi dinilai',String(scoreRows.length)],['Rata-rata skor',avgScore===null?'—':avgScore.toFixed(1)+' / 60'],
+   ['Skor tertinggi',maxScore===null?'—':maxScore+' / 60'],['Kehadiran',attendancePct===null?'—':presentCount+'/'+attRows.length+' ('+attendancePct+'%)']
+  ].map(([label,value])=>'<div class="profile-field"><small>'+esc(label)+'</small><b>'+esc(value)+'</b></div>').join('');
   const evalRows=evaluations.data||[];
   const evalBox=document.getElementById('reportDetailEvaluations');
   if(evaluations.error)evalBox.textContent='Evaluasi tidak dapat dimuat: '+evaluations.error.message;
   else evalBox.innerHTML=evalRows.length?evalRows.map(x=>'<div class="history-row"><b>'+esc(new Date(x.created_at).toLocaleDateString('id-ID'))+'</b><p><small><b>Teknik:</b> '+esc(x.technique||'—')+' · <b>Disiplin:</b> '+esc(x.discipline||'—')+'</small></p><p><small><b>Fokus:</b> '+esc(x.focus||'—')+'</small></p><p><small><b>Rekomendasi:</b> '+esc(x.recommendation||'—')+'</small></p></div>').join(''):'Belum ada evaluasi pelatih pada periode ini.';
-  const attRows=attendance.data||[];
   const labels={present:'Hadir',permission:'Izin',sick:'Sakit',absent:'Tanpa keterangan'};
   if(attendance.error)document.getElementById('reportAttendanceHistory').textContent='Data kehadiran tidak dapat dimuat: '+attendance.error.message;
   else{
