@@ -28,4 +28,12 @@
 <div id="trainingMessage" class="muted" aria-live="polite"></div>
 <div class="panel athlete-panel"><div class="panel-heading"><div><p class="eyebrow">RIWAYAT SESI</p><h3 id="sessionCount">Memuat sesi…</h3></div></div><div class="table-wrap"><table class="athlete-table"><thead><tr><th>Tanggal</th><th>Nama sesi</th><th>Waktu</th><th>Lokasi</th><th>Aksi</th></tr></thead><tbody id="sessionRows"><tr><td colspan="5">Memuat sesi latihan…</td></tr></tbody></table></div></div>
 </section>
-</main></div></body></html>
+
+<section class="content" id="scoring" hidden>
+<div class="welcome-row"><div><p class="eyebrow orange">PENILAIAN LATIHAN</p><h2>Skoring Panahan<span class="orange">.</span></h2><p class="muted">Input enam anak panah untuk setiap atlet. Nilai maksimal 60 poin per sesi.</p></div></div>
+<div class="notice"><span class="notice-icon">i</span><div><b>Pedoman skoring</b><p>Masukkan nilai setiap anak panah dari 0 sampai 10. Total dihitung otomatis dan disimpan per atlet per sesi.</p></div></div>
+<div class="athlete-toolbar"><label class="muted" for="scoreSession">Pilih sesi latihan</label><select id="scoreSession"><option value="">Memuat sesi…</option></select></div>
+<div id="scoringMessage" class="muted" aria-live="polite"></div>
+<div class="panel athlete-panel"><div class="panel-heading"><div><p class="eyebrow">DAFTAR SKOR</p><h3 id="scoreCount">Pilih sesi latihan</h3></div><button class="primary-button" id="saveScores" type="button">Simpan Semua Skor</button></div><div class="table-wrap"><table class="athlete-table"><thead><tr><th>Atlet</th><th>Panah 1</th><th>Panah 2</th><th>Panah 3</th><th>Panah 4</th><th>Panah 5</th><th>Panah 6</th><th>Total / 60</th></tr></thead><tbody id="scoreRows"><tr><td colspan="8">Pilih sesi latihan untuk memuat atlet.</td></tr></tbody></table></div></div>
+</section>
+</main></div><script defer src="./assets/scoring.js?v=20261231-1"></script></body></html>
