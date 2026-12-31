@@ -119,3 +119,25 @@
  #reportDetailDialog .dialog-actions,#reportDetailDialog #closeReportDetail{display:none!important}
  #reportDetailDialog::before{position:absolute!important;top:52%!important;width:28%!important;height:23%!important;opacity:.055!important}
 }
+
+/* Force only the report dialog onto one printable A4 page */
+@media print{
+ body *{visibility:hidden!important}
+ #reportDetailDialog,#reportDetailDialog *{visibility:visible!important}
+ #reportDetailDialog{
+  display:block!important;
+  position:absolute!important;
+  inset:0 auto auto 0!important;
+  width:100%!important;
+  height:auto!important;
+  max-height:none!important;
+  overflow:visible!important;
+  margin:0!important;
+  page-break-before:avoid!important;
+  page-break-after:avoid!important;
+  break-before:avoid-page!important;
+  break-after:avoid-page!important;
+ }
+ #reportDetailDialog .dialog-actions{display:none!important}
+ #reportDetailDialog .profile-history{break-inside:avoid!important;page-break-inside:avoid!important}
+}
