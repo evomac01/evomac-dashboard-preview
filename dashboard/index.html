@@ -43,4 +43,19 @@
 <div class="panel athlete-panel"><div class="panel-heading"><div><p class="eyebrow">RINGKASAN PER ATLET</p><h3 id="reportCount">Memuat data…</h3></div></div><div class="table-wrap"><table class="athlete-table"><thead><tr><th>Atlet</th><th>Sesi dinilai</th><th>Rata-rata skor</th><th>Skor tertinggi</th><th>Kehadiran</th><th>Persentase hadir</th></tr></thead><tbody id="reportRows"><tr><td colspan="6">Memuat data rapor…</td></tr></tbody></table></div></div>
 </section>
 
-</main></div><script defer src="./assets/scoring.js?v=20261231-1"></script><script defer src="./assets/reports.js?v=20261231-1"></script></body></html>
+<section class="content" id="coaches" hidden>
+<div class="welcome-row"><div><p class="eyebrow orange">MANAJEMEN AKUN</p><h2>Pelatih & Pengguna<span class="orange">.</span></h2><p class="muted">Hubungkan satu akun orang tua dengan satu atau beberapa atlet.</p></div></div>
+<div class="notice"><span class="notice-icon">i</span><div><b>Buat akun login terlebih dahulu</b><p>Akun orang tua dibuat melalui Supabase Authentication. Setelah akun terdaftar, halaman ini digunakan untuk menghubungkan akun tersebut dengan anak-anaknya.</p></div></div>
+<div class="panel athlete-panel">
+<div class="panel-heading"><div><p class="eyebrow">HUBUNGKAN ORANG TUA</p><h3>Pasangkan akun dengan atlet</h3></div></div>
+<div class="athlete-form-grid">
+<label>Akun orang tua<select id="parentAccountSelect"><option value="">Memuat akun…</option></select></label>
+<label>Anak / atlet<select id="parentAthleteSelect"><option value="">Memuat atlet…</option></select></label>
+</div>
+<div class="dialog-actions"><button class="primary-button" id="linkParentAthlete" type="button">Hubungkan Anak</button></div>
+<div id="parentLinkMessage" class="muted" aria-live="polite"></div>
+</div>
+<div class="panel athlete-panel"><div class="panel-heading"><div><p class="eyebrow">DAFTAR HUBUNGAN</p><h3>Akun orang tua dan anak</h3></div><button class="small-action" id="reloadParentLinks" type="button">Muat ulang</button></div>
+<div class="table-wrap"><table class="athlete-table"><thead><tr><th>Orang tua</th><th>Email akun</th><th>Nama atlet</th><th>Hubungan</th><th>Aksi</th></tr></thead><tbody id="parentLinkRows"><tr><td colspan="5">Memuat hubungan…</td></tr></tbody></table></div></div>
+</section>
+</main></div><script defer src="./assets/scoring.js?v=20261231-1"></script><script defer src="./assets/reports.js?v=20261231-1"></script><script defer src="./assets/parent-links.js?v=20261231-1"></script></body></html>
