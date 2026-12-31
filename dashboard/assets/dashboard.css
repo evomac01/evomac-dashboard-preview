@@ -37,4 +37,38 @@
 }
 
 .level-assessment-panel{margin-top:22px}.level-assessment-panel .full-span{grid-column:1/-1}.level-safety-check{display:flex;align-items:flex-start;gap:10px;margin:18px 0;color:#e7e2dc;font-size:13px}.level-safety-check input{accent-color:#f58220;width:17px;height:17px;flex:0 0 auto}.level-recommendation{margin:18px 0}.level-assessment-panel select,.level-assessment-panel textarea{width:100%}
-\n.report-level-summary{margin-top:12px}.report-bar-row{display:grid;grid-template-columns:105px 1fr 48px;gap:10px;align-items:center;margin:10px 0;font-size:12px}.report-bar-track{height:9px;background:#343434;border-radius:9px;overflow:hidden}.report-bar-fill{height:100%;background:#f58220;border-radius:9px}.history-row{padding:10px 0;border-bottom:1px solid #333}.history-row p{margin:5px 0}\n
+
+.report-level-summary{margin-top:12px}.report-bar-row{display:grid;grid-template-columns:105px 1fr 48px;gap:10px;align-items:center;margin:10px 0;font-size:12px}.report-bar-track{height:9px;background:#343434;border-radius:9px;overflow:hidden}.report-bar-fill{height:100%;background:#f58220;border-radius:9px}.history-row{padding:10px 0;border-bottom:1px solid #333}.history-row p{margin:5px 0}
+
+/* Branded athlete report print layout */
+.print-report-brand{display:none}
+@media print{
+ @page{size:A4 portrait;margin:12mm}
+ body{font-family:Arial,sans-serif!important}
+ #reportDetailDialog{width:100%!important;padding:0!important;max-width:none!important;max-height:none!important;border:0!important;border-radius:0!important}
+ #reportDetailDialog .print-report-brand{display:flex!important;align-items:center;gap:12px;border-bottom:3px solid #f47721;padding:0 0 12px;margin:0 0 16px;color:#111!important}
+ .print-brand-mark{width:42px;height:42px;display:grid;place-items:center;background:#f47721;color:#111;font-size:25px;font-weight:900;font-style:italic;border-radius:9px}
+ .print-report-brand strong{display:block;font-size:21px;letter-spacing:2px}
+ .print-report-brand span{display:block;font-size:8px;letter-spacing:1px;color:#555}
+ .print-report-label{margin-left:auto;text-align:right;font-size:10px;font-weight:800;letter-spacing:1px;color:#222}
+ #reportDetailDialog .eyebrow{color:#b75b13!important;font-weight:800}
+ #reportDetailDialog h3{font-size:22px!important;color:#111!important}
+ #reportDetailDialog .notice{background:#fff4e9!important;border:1px solid #e7b17f!important;color:#222!important}
+ #reportDetailDialog .profile-field{background:#f7f7f7!important;border:1px solid #ddd!important;color:#111!important}
+ #reportDetailDialog .profile-field b{color:#111!important}
+ #reportDetailDialog .history-row{border-bottom:1px solid #ddd!important;color:#222!important}
+ #reportDetailDialog .report-bar-row{break-inside:avoid;page-break-inside:avoid}
+ #reportDetailDialog .profile-history{margin-top:13px;padding-top:12px}
+ #reportDetailDialog .dialog-head{margin-bottom:10px}
+ #reportDetailDialog .dialog-head h3{margin-bottom:4px}
+ #reportDetailDialog .notice,#reportDetailDialog .profile-grid,#reportDetailDialog .profile-history{break-inside:avoid-page}
+ #reportDetailDialog .profile-grid{gap:7px;margin:12px 0}
+ #reportDetailDialog .profile-field{padding:9px}
+ #reportDetailDialog .profile-field small{font-size:8px}
+ #reportDetailDialog .profile-field b{font-size:10px}
+ #reportDetailDialog .history-row{padding:7px 0;font-size:9px}
+ #reportDetailDialog .muted,#reportDetailDialog small{color:#444!important}
+ #reportDetailDialog .report-bar-track{background:#ddd!important}
+ #reportDetailDialog .report-bar-fill{background:#f47721!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #reportDetailDialog .dialog-actions{display:none!important}
+}
