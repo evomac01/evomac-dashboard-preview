@@ -82,3 +82,40 @@
  #reportDetailDialog .print-brand-logo{display:block!important;width:48px;height:48px;object-fit:contain;flex:0 0 48px}
  #reportDetailDialog .print-brand-mark{display:none!important}
 }
+
+/* Compact single-page A4 athlete report */
+@media print{
+ @page{size:A4 portrait;margin:7mm}
+ html,body{width:100%!important;height:auto!important;margin:0!important;padding:0!important;overflow:visible!important}
+ #reportDetailDialog{
+  zoom:.76!important;
+  width:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  height:auto!important;
+  overflow:visible!important;
+  margin:0!important;
+  padding:0!important;
+  box-shadow:none!important;
+ }
+ #reportDetailDialog .print-report-brand{gap:8px;padding:0 0 6px;margin:0 0 8px;border-bottom-width:2px}
+ #reportDetailDialog .print-brand-logo{width:34px!important;height:34px!important;flex-basis:34px!important}
+ #reportDetailDialog .print-report-brand strong{font-size:16px}
+ #reportDetailDialog .print-report-brand span{font-size:6px}
+ #reportDetailDialog .print-report-label{font-size:8px}
+ #reportDetailDialog .dialog-head{margin:0 0 6px!important}
+ #reportDetailDialog .dialog-head h3{font-size:17px!important;margin:0 0 2px!important}
+ #reportDetailDialog .eyebrow{font-size:8px!important;margin:0 0 3px!important}
+ #reportDetailDialog .notice{padding:7px!important;margin:6px 0!important}
+ #reportDetailDialog .profile-grid{gap:5px!important;margin:6px 0!important}
+ #reportDetailDialog .profile-field{padding:5px!important}
+ #reportDetailDialog .profile-field small{font-size:6px!important}
+ #reportDetailDialog .profile-field b{font-size:8px!important}
+ #reportDetailDialog .profile-history{margin-top:7px!important;padding-top:6px!important}
+ #reportDetailDialog .history-row{padding:4px 0!important;font-size:7px!important}
+ #reportDetailDialog .report-bar-row{margin:4px 0!important;font-size:7px!important}
+ #reportDetailDialog .report-bar-track{height:6px!important}
+ #reportDetailDialog .muted,#reportDetailDialog small{font-size:7px!important}
+ #reportDetailDialog .dialog-actions,#reportDetailDialog #closeReportDetail{display:none!important}
+ #reportDetailDialog::before{position:absolute!important;top:52%!important;width:28%!important;height:23%!important;opacity:.055!important}
+}
