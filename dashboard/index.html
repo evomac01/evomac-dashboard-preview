@@ -3,7 +3,7 @@
 <body><div class="app-shell">
 <aside class="sidebar" id="sidebar"><a class="brand" href="../index.html"><span class="brand-mark">E</span><span><b>EVOMAC</b><small>INTEGRATED SYSTEM</small></span></a><div class="workspace-label">WORKSPACE</div>
 <nav class="nav-list" aria-label="Navigasi dashboard">
-<a class="nav-link active" href="#overview" data-section="overview"><span>▦</span> Ringkasan</a><a class="nav-link" href="#athletes" data-section="athletes"><span>♙</span> Data Atlet</a><a class="nav-link" href="#training" data-section="training"><span>◎</span> Latihan & Absensi</a><a class="nav-link" href="#scoring" data-section="scoring"><span>🎯</span> Skoring Panahan</a><a class="nav-link" href="#reports" data-section="reports"><span>▤</span> Rapor Atlet</a><a class="nav-link" href="#events" data-section="events"><span>⚑</span> Event & Prestasi</a><a class="nav-link" href="#payments" data-section="payments"><span>◇</span> Pembayaran</a>
+<a class="nav-link active" href="#overview" data-section="overview"><span>▦</span> Ringkasan</a><a class="nav-link" href="#athletes" data-section="athletes"><span>♙</span> Data Atlet</a><a class="nav-link" href="#training" data-section="training"><span>◎</span> Latihan & Absensi</a><a class="nav-link" href="#scoring" data-section="scoring"><span>🎯</span> Skoring Panahan</a><a class="nav-link" href="#reports" data-section="reports"><span>▤</span> Rapor Atlet</a><a class="nav-link" href="#evaluations" data-section="evaluations"><span>✎</span> Evaluasi Pelatih</a><a class="nav-link" href="#events" data-section="events"><span>⚑</span> Event & Prestasi</a><a class="nav-link" href="#payments" data-section="payments"><span>◇</span> Pembayaran</a>
 <div class="workspace-label nav-admin-label">PENGELOLAAN</div><a class="nav-link admin-only" href="#coaches" data-section="coaches"><span>♧</span> Pelatih & Pengguna</a><a class="nav-link admin-only" href="#settings" data-section="settings"><span>⚙</span> Pengaturan</a></nav>
 <div class="sidebar-bottom"><div class="status-dot"></div><span>Koneksi Supabase disiapkan · modul data bertahap</span></div></aside>
 <main class="main-area"><header class="topbar"><button class="icon-button mobile-menu" id="menuToggle" aria-label="Buka navigasi">☰</button><div><div class="eyebrow">EVOMAC / WORKSPACE</div><h1 id="pageTitle">Ringkasan</h1></div><div class="top-actions"><span id="accountLabel" class="account-label">Memuat akun...</span><button id="logoutButton" class="logout-button" type="button">Keluar</button><div class="avatar">E</div></div></header>
@@ -43,6 +43,24 @@
 <div class="panel athlete-panel"><div class="panel-heading"><div><p class="eyebrow">RINGKASAN PER ATLET</p><h3 id="reportCount">Memuat data…</h3></div></div><div class="table-wrap"><table class="athlete-table"><thead><tr><th>Atlet</th><th>Sesi dinilai</th><th>Rata-rata skor</th><th>Skor tertinggi</th><th>Kehadiran</th><th>Persentase hadir</th></tr></thead><tbody id="reportRows"><tr><td colspan="6">Memuat data rapor…</td></tr></tbody></table></div></div>
 </section>
 
+<section class="content" id="evaluations" hidden>
+<div class="welcome-row"><div><p class="eyebrow orange">CATATAN PEMBINAAN</p><h2>Evaluasi Pelatih<span class="orange">.</span></h2><p class="muted">Catat perkembangan teknik, disiplin, fokus, dan rekomendasi latihan setiap atlet.</p></div></div>
+<div class="notice"><span class="notice-icon">i</span><div><b>Evaluasi tersimpan sebagai catatan pembinaan</b><p>Catatan ini menjadi bahan rapor atlet. Orang tua nantinya hanya dapat melihat rapor yang sudah diterbitkan.</p></div></div>
+<div class="panel athlete-panel"><div class="panel-heading"><div><p class="eyebrow">INPUT EVALUASI</p><h3>Catatan pelatih</h3></div></div>
+<form id="evaluationForm">
+<div class="athlete-form-grid">
+<label>Atlet *<select id="evaluationAthlete" name="athlete" required><option value="">Memuat atlet…</option></select></label>
+<label>Sesi latihan<select id="evaluationSession" name="session"><option value="">Evaluasi umum (tanpa sesi)</option></select></label>
+<label>Teknik panahan<textarea name="technique" rows="3" placeholder="Contoh: posisi tubuh dan konsistensi anchor point…"></textarea></label>
+<label>Kedisiplinan<textarea name="discipline" rows="3" placeholder="Contoh: ketepatan waktu dan kepatuhan instruksi…"></textarea></label>
+<label>Fokus dan konsentrasi<textarea name="focus" rows="3" placeholder="Contoh: fokus saat membidik dan kontrol emosi…"></textarea></label>
+<label>Rekomendasi latihan<textarea name="recommendation" rows="3" placeholder="Contoh: latihan penguatan teknik release…"></textarea></label>
+</div>
+<div class="dialog-actions"><button class="primary-button" type="submit">Simpan Evaluasi</button></div>
+</form><p id="evaluationMessage" class="muted" aria-live="polite"></p></div>
+<div class="panel athlete-panel"><div class="panel-heading"><div><p class="eyebrow">RIWAYAT PEMBINAAN</p><h3>Evaluasi atlet terpilih</h3></div></div>
+<div class="table-wrap"><table class="athlete-table"><thead><tr><th>Tanggal</th><th>Teknik</th><th>Disiplin</th><th>Fokus & rekomendasi</th></tr></thead><tbody id="evaluationRows"><tr><td colspan="4">Pilih atlet untuk melihat evaluasi.</td></tr></tbody></table></div></div>
+</section>
 <section class="content" id="coaches" hidden>
 <div class="welcome-row"><div><p class="eyebrow orange">MANAJEMEN AKUN</p><h2>Pelatih & Pengguna<span class="orange">.</span></h2><p class="muted">Hubungkan satu akun orang tua dengan satu atau beberapa atlet.</p></div></div>
 <div class="notice"><span class="notice-icon">i</span><div><b>Buat akun login terlebih dahulu</b><p>Akun orang tua dibuat melalui Supabase Authentication. Setelah akun terdaftar, halaman ini digunakan untuk menghubungkan akun tersebut dengan anak-anaknya.</p></div></div>
@@ -58,4 +76,4 @@
 <div class="panel athlete-panel"><div class="panel-heading"><div><p class="eyebrow">DAFTAR HUBUNGAN</p><h3>Akun orang tua dan anak</h3></div><button class="small-action" id="reloadParentLinks" type="button">Muat ulang</button></div>
 <div class="table-wrap"><table class="athlete-table"><thead><tr><th>Orang tua</th><th>Email akun</th><th>Nama atlet</th><th>Hubungan</th><th>Aksi</th></tr></thead><tbody id="parentLinkRows"><tr><td colspan="5">Memuat hubungan…</td></tr></tbody></table></div></div>
 </section>
-</main></div><script defer src="./assets/scoring.js?v=20261231-1"></script><script defer src="./assets/reports.js?v=20261231-1"></script><script defer src="./assets/parent-links.js?v=20261231-1"></script></body></html>
+</main></div><script defer src="./assets/scoring.js?v=20261231-1"></script><script defer src="./assets/reports.js?v=20261231-1"></script><script defer src="./assets/parent-links.js?v=20261231-1"></script><script defer src="./assets/evaluations.js?v=20261231-1"></script></body></html>
