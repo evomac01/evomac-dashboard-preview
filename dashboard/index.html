@@ -46,7 +46,7 @@
 </section>
 <section class="content" id="reports" hidden>
 <div class="welcome-row"><div><p class="eyebrow orange">PERKEMBANGAN ATLET</p><h2>Rapor Atlet<span class="orange">.</span></h2><p class="muted">Ringkasan kehadiran dan perkembangan skor dari sesi latihan yang tercatat.</p></div><button class="small-action" id="refreshReports" type="button">Muat ulang</button></div>
-<div class="notice"><span class="notice-icon">i</span><div><b>Data berdasarkan catatan latihan</b><p>Rapor ini menghitung kehadiran dan skor enam anak panah yang tersimpan. Catatan evaluasi pelatih akan ditambahkan pada tahap berikutnya.</p></div></div>
+<div class="notice"><span class="notice-icon">i</span><div><b>Data berdasarkan catatan latihan</b><p>Rapor ini menghitung kehadiran dan skor enam anak panah yang tersimpan. Rapor juga menampilkan evaluasi pelatih dan progres empat aspek pembinaan pada periode yang dipilih.</p></div></div>
 <div id="reportMessage" class="muted" aria-live="polite">Memuat rapor…</div>
 <div class="panel athlete-panel"><div class="panel-heading"><div><p class="eyebrow">RINGKASAN PER ATLET</p><h3 id="reportCount">Memuat data…</h3></div></div><div class="table-wrap"><table class="athlete-table"><thead><tr><th>Atlet</th><th>Sesi dinilai</th><th>Rata-rata skor</th><th>Skor tertinggi</th><th>Kehadiran</th><th>Persentase hadir</th></tr></thead><tbody id="reportRows"><tr><td colspan="6">Memuat data rapor…</td></tr></tbody></table></div></div>
 <div class="panel athlete-panel" id="reportComposer">
@@ -68,7 +68,8 @@
 <div class="profile-grid" id="reportDetailMetrics"></div>
 <div class="profile-history"><p class="eyebrow orange">GRAFIK PERKEMBANGAN SKOR</p><div id="reportScoreChart" class="report-chart muted">Belum ada data skor pada periode ini.</div></div>
 <div class="profile-history"><p class="eyebrow orange">RIWAYAT KEHADIRAN</p><div id="reportAttendanceHistory" class="muted">Memuat kehadiran…</div></div>
-<div class="profile-history"><p class="eyebrow orange">PROGRES EMPAT ASPEK PEMBINAAN</p><div id="reportLevelProgress" class="report-chart muted">Memuat penilaian level…</div></div>\n<div class="profile-history"><p class="eyebrow orange">EVALUASI PELATIH</p><div id="reportDetailEvaluations" class="muted">Memuat evaluasi…</div></div>
+<div class="profile-history"><p class="eyebrow orange">PROGRES EMPAT ASPEK PEMBINAAN</p><div id="reportLevelProgress" class="report-chart muted">Memuat penilaian level…</div></div>
+<div class="profile-history"><p class="eyebrow orange">EVALUASI PELATIH</p><div id="reportDetailEvaluations" class="muted">Memuat evaluasi…</div></div>
 <div class="profile-history"><p class="eyebrow orange">PENCAPAIAN</p><div id="reportDetailAchievements" class="muted">—</div></div>
 <div class="dialog-actions"><button type="button" class="primary-button" id="printAthleteReport">Cetak / Simpan PDF</button></div>
 </dialog>
