@@ -49,11 +49,10 @@
   document.getElementById('reportScoreChart').textContent='Memuat skor…';
   document.getElementById('reportAttendanceHistory').textContent='Memuat kehadiran…';
   detail.showModal();
-  const [scores,attendance,evaluations]=await Promise.all([
+  const [scores,attendance,evaluations,levelAssessments]=await Promise.all([
    sb().from('arrow_scores').select('total_score,session_id,training_sessions(session_date,title)').eq('athlete_id',r.athlete_id).gte('training_sessions.session_date',r.period_start).lte('training_sessions.session_date',r.period_end).order('session_id'),
    sb().from('attendance').select('status,session_id,training_sessions(session_date,title)').eq('athlete_id',r.athlete_id).gte('training_sessions.session_date',r.period_start).lte('training_sessions.session_date',r.period_end),
-   sb().from('evaluations').select('technique,discipline,focus,recommendation,created_at').eq('athlete_id',r.athlete_id).gte('created_at',r.period_start+'T00:00:00').lte('created_at',r.period_end+'T23:59:59').order('created_at',{ascending:false})
-  ]);
+   sb().from('evaluations').select('technique,discipline,focus,recommendation,created_at').eq('athlete_id',r.athlete_id).gte('created_at',r.period_start+'T00:00:00').lte('created_at',r.period_end+'T23:59:59').order('created_at',{ascending:false}),\n   sb().from('athlete_level_assessments').select('assessed_at,technique_score,discipline_score,focus_score,consistency_score,safety_confirmed,notes').eq('athlete_id',r.athlete_id).gte('assessed_at',r.period_start).lte('assessed_at',r.period_end).order('assessed_at',{ascending:false})\n  ]);
   const scoreRows=scores.data||[];
   if(scores.error){document.getElementById('reportScoreChart').textContent='Data skor tidak dapat dimuat: '+scores.error.message}
   else if(!scoreRows.length){document.getElementById('reportScoreChart').textContent='Belum ada data skor pada periode ini.'}
@@ -71,6 +70,15 @@
    ['Sesi dinilai',String(scoreRows.length)],['Rata-rata skor',avgScore===null?'—':avgScore.toFixed(1)+' / 60'],
    ['Skor tertinggi',maxScore===null?'—':maxScore+' / 60'],['Kehadiran',attendancePct===null?'—':presentCount+'/'+attRows.length+' ('+attendancePct+'%)']
   ].map(([label,value])=>'<div class="profile-field"><small>'+esc(label)+'</small><b>'+esc(value)+'</b></div>').join('');
+  const levelBox=document.getElementById('reportLevelProgress');
+  const levelRows=levelAssessments.data||[];
+  if(levelAssessments.error) levelBox.textContent='Penilaian level belum dapat dimuat: '+levelAssessments.error.message;
+  else if(!levelRows.length) levelBox.textContent='Belum ada penilaian level pada periode rapor ini.';
+  else {
+   const aspects=[['Teknik','technique_score'],['Kedisiplinan','discipline_score'],['Fokus','focus_score'],['Konsistensi','consistency_score']];
+   const avg=key=>levelRows.reduce((s,x)=>s+Number(x[key]||0),0)/levelRows.length;
+   levelBox.innerHTML='<p><b>'+levelRows.length+' penilaian terstruktur</b> pada periode ini</p>'+aspects.map(([label,key])=>{const v=avg(key),pct=v/4*100;return '<div class="report-bar-row"><span>'+label+'</span><div class="report-bar-track"><div class="report-bar-fill" style="width:'+pct+'%"></div></div><b>'+v.toFixed(1)+'/4</b></div>'}).join('')+levelRows.map(x=>'<div class="history-row"><b>'+esc(new Date(x.assessed_at+'T00:00:00').toLocaleDateString('id-ID'))+'</b><small>Teknik '+x.technique_score+' · Disiplin '+x.discipline_score+' · Fokus '+x.focus_score+' · Konsistensi '+x.consistency_score+' · Keselamatan '+(x.safety_confirmed?'Dikuasai':'Belum')+'</small><p><small>'+esc(x.notes||'Tanpa catatan tambahan')+'</small></p></div>').join('');
+  }
   const evalRows=evaluations.data||[];
   const evalBox=document.getElementById('reportDetailEvaluations');
   if(evaluations.error)evalBox.textContent='Evaluasi tidak dapat dimuat: '+evaluations.error.message;
