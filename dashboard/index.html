@@ -41,7 +41,23 @@
 <div class="notice"><span class="notice-icon">i</span><div><b>Data berdasarkan catatan latihan</b><p>Rapor ini menghitung kehadiran dan skor enam anak panah yang tersimpan. Catatan evaluasi pelatih akan ditambahkan pada tahap berikutnya.</p></div></div>
 <div id="reportMessage" class="muted" aria-live="polite">Memuat rapor…</div>
 <div class="panel athlete-panel"><div class="panel-heading"><div><p class="eyebrow">RINGKASAN PER ATLET</p><h3 id="reportCount">Memuat data…</h3></div></div><div class="table-wrap"><table class="athlete-table"><thead><tr><th>Atlet</th><th>Sesi dinilai</th><th>Rata-rata skor</th><th>Skor tertinggi</th><th>Kehadiran</th><th>Persentase hadir</th></tr></thead><tbody id="reportRows"><tr><td colspan="6">Memuat data rapor…</td></tr></tbody></table></div></div>
-</section>
+<div class="panel athlete-panel" id="reportComposer">
+<div class="panel-heading"><div><p class="eyebrow">PENERBITAN RAPOR</p><h3>Buat rapor periode atlet</h3></div></div>
+<form id="publishedReportForm">
+<div class="athlete-form-grid">
+<label>Atlet *<select id="reportAthlete" required><option value="">Pilih atlet</option></select></label>
+<label>Mulai periode *<input name="period_start" type="date" required></label>
+<label>Akhir periode *<input name="period_end" type="date" required></label>
+<label>Ringkasan perkembangan<textarea name="summary" rows="3" placeholder="Ringkasan perkembangan atlet selama periode ini…"></textarea></label>
+<label>Prestasi / pencapaian<textarea name="achievements" rows="3" placeholder="Prestasi atau pencapaian yang dicatat…"></textarea></label>
+</div>
+<div class="dialog-actions"><button class="primary-button" type="submit">Simpan sebagai Draft</button></div>
+</form><p id="reportPublishMessage" class="muted" aria-live="polite"></p>
+</div>
+<div class="panel athlete-panel">
+<div class="panel-heading"><div><p class="eyebrow">ARSIP RAPOR</p><h3>Rapor tersimpan</h3></div><button class="small-action" id="reloadReportArchive" type="button">Muat ulang</button></div>
+<div class="table-wrap"><table class="athlete-table"><thead><tr><th>Atlet</th><th>Periode</th><th>Ringkasan</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="reportArchiveRows"><tr><td colspan="5">Memuat arsip rapor…</td></tr></tbody></table></div>
+</div></section>
 
 <section class="content" id="evaluations" hidden>
 <div class="welcome-row"><div><p class="eyebrow orange">CATATAN PEMBINAAN</p><h2>Evaluasi Pelatih<span class="orange">.</span></h2><p class="muted">Catat perkembangan teknik, disiplin, fokus, dan rekomendasi latihan setiap atlet.</p></div></div>
