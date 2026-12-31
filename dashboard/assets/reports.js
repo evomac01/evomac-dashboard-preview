@@ -52,7 +52,9 @@
   const [scores,attendance,evaluations,levelAssessments]=await Promise.all([
    sb().from('arrow_scores').select('total_score,session_id,training_sessions(session_date,title)').eq('athlete_id',r.athlete_id).gte('training_sessions.session_date',r.period_start).lte('training_sessions.session_date',r.period_end).order('session_id'),
    sb().from('attendance').select('status,session_id,training_sessions(session_date,title)').eq('athlete_id',r.athlete_id).gte('training_sessions.session_date',r.period_start).lte('training_sessions.session_date',r.period_end),
-   sb().from('evaluations').select('technique,discipline,focus,recommendation,created_at').eq('athlete_id',r.athlete_id).gte('created_at',r.period_start+'T00:00:00').lte('created_at',r.period_end+'T23:59:59').order('created_at',{ascending:false}),\n   sb().from('athlete_level_assessments').select('assessed_at,technique_score,discipline_score,focus_score,consistency_score,safety_confirmed,notes').eq('athlete_id',r.athlete_id).gte('assessed_at',r.period_start).lte('assessed_at',r.period_end).order('assessed_at',{ascending:false})\n  ]);
+   sb().from('evaluations').select('technique,discipline,focus,recommendation,created_at').eq('athlete_id',r.athlete_id).gte('created_at',r.period_start+'T00:00:00').lte('created_at',r.period_end+'T23:59:59').order('created_at',{ascending:false}),
+   sb().from('athlete_level_assessments').select('assessed_at,technique_score,discipline_score,focus_score,consistency_score,safety_confirmed,notes').eq('athlete_id',r.athlete_id).gte('assessed_at',r.period_start).lte('assessed_at',r.period_end).order('assessed_at',{ascending:false})
+  ]);
   const scoreRows=scores.data||[];
   if(scores.error){document.getElementById('reportScoreChart').textContent='Data skor tidak dapat dimuat: '+scores.error.message}
   else if(!scoreRows.length){document.getElementById('reportScoreChart').textContent='Belum ada data skor pada periode ini.'}
