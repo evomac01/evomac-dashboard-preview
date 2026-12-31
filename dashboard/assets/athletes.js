@@ -12,7 +12,7 @@
     const q=(search.value||'').toLowerCase(), st=status.value;
     const list=all.filter(a=>(st==='all'||(a.membership_status|| (a.is_active?'active':'inactive'))===st)&&((a.full_name||'').toLowerCase().includes(q)||(a.athlete_code||'').toLowerCase().includes(q)));
     document.getElementById('athleteCount').textContent=list.length+' atlet ditemukan';
-    rows.innerHTML=list.length?list.map(a=>{const s=a.membership_status||(a.is_active?'active':'inactive');return '<tr><td>'+esc(a.athlete_code||'—')+'</td><td><b>'+esc(a.full_name)+'</b></td><td>'+esc(a.level||'—')+'</td><td><span class="status-pill '+s+'">'+(label[s]||s)+'</span></td><td><button class="small-action" data-edit="'+a.id+'">Ubah</button> <button class="small-action" data-status="'+a.id+'">Ubah status</button></td></tr>'}).join(''):'<tr><td colspan="5">Belum ada atlet yang cocok.</td></tr>';
+    rows.innerHTML=list.length?list.map(a=>{const s=a.membership_status||(a.is_active?'active':'inactive');return '<tr><td>'+esc(a.athlete_code||'—')+'</td><td><button class="athlete-name-link" data-profile="'+a.id+'">'+esc(a.full_name)+'</button></td><td>'+esc(a.training_group||a.level||'—')+'</td><td><span class="status-pill '+s+'">'+(label[s]||s)+'</span></td><td><button class="small-action" data-profile="'+a.id+'">Detail</button> <button class="small-action" data-edit="'+a.id+'">Ubah</button> <button class="small-action" data-status="'+a.id+'">Ubah status</button></td></tr>'}).join(''):'<tr><td colspan="5">Belum ada atlet yang cocok.</td></tr>';
   }
   function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
   async function load(){
@@ -52,7 +52,28 @@
     if(error){say('Gagal menyimpan atlet: '+error.message,true);return;}
     dialog.close();form.reset();say('Berhasil menyimpan '+created.full_name+' ('+created.athlete_code+').');await load();
   });
+  const profileDialog=document.getElementById('athleteProfileDialog');
+  document.getElementById('closeProfile').addEventListener('click',()=>profileDialog.close());
+  function profileField(labelText,value){return '<div class="profile-field"><small>'+labelText+'</small><b>'+esc(value||'Belum diisi')+'</b></div>';}
+  async function openProfile(id){
+    const a=all.find(x=>x.id===id);if(!a)return;
+    document.getElementById('profileName').textContent=a.full_name;
+    document.getElementById('profileCode').textContent=a.athlete_code||'ID belum tersedia';
+    const fields=[
+      ['Tanggal lahir',a.birth_date],['Jenis kelamin',a.gender==='L'?'Laki-laki':a.gender==='P'?'Perempuan':a.gender],
+      ['Asal sekolah',a.school],['Orang tua/wali',a.guardian_name],['WhatsApp wali',a.guardian_phone],
+      ['Tanggal bergabung',a.joined_at],['Kelompok latihan',a.training_group],['Level panahan',a.level],
+      ['Status keanggotaan',label[a.membership_status]||a.membership_status|| (a.is_active?'Aktif':'Nonaktif')]
+    ];
+    document.getElementById('profileFields').innerHTML=fields.map(x=>profileField(x[0],x[1])).join('');
+    const history=document.getElementById('membershipHistory');history.textContent='Memuat riwayat…';
+    profileDialog.showModal();
+    const {data,error}=await clientReady().from('athlete_membership_history').select('old_status,new_status,changed_at,note').eq('athlete_id',id).order('changed_at',{ascending:false});
+    if(error){history.textContent='Riwayat belum dapat ditampilkan. '+error.message;return;}
+    history.innerHTML=data?.length?data.map(x=>'<div class="history-row"><b>'+(label[x.old_status]||'Pendaftaran awal')+' → '+(label[x.new_status]||x.new_status)+'</b><small>'+new Date(x.changed_at).toLocaleString('id-ID')+'</small></div>').join(''):'Belum ada perubahan status tercatat.';
+  }
   rows.addEventListener('click',async e=>{
+    if(e.target.dataset.profile){openProfile(e.target.dataset.profile);return;}
     const edit=e.target.dataset.edit, id=e.target.dataset.status||edit;if(!id)return;
     const a=all.find(x=>x.id===id);if(!a)return;
     if(e.target.dataset.edit){const name=prompt('Nama atlet:',a.full_name);if(!name||!name.trim())return;const {error}=await clientReady().from('athletes').update({full_name:name.trim()}).eq('id',id);if(error)say(error.message,true);else{say('Profil diperbarui.');load();}return;}
