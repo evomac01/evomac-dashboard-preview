@@ -37,3 +37,4 @@
 }
 
 .level-assessment-panel{margin-top:22px}.level-assessment-panel .full-span{grid-column:1/-1}.level-safety-check{display:flex;align-items:flex-start;gap:10px;margin:18px 0;color:#e7e2dc;font-size:13px}.level-safety-check input{accent-color:#f58220;width:17px;height:17px;flex:0 0 auto}.level-recommendation{margin:18px 0}.level-assessment-panel select,.level-assessment-panel textarea{width:100%}
+\n.report-level-summary{margin-top:12px}.report-bar-row{display:grid;grid-template-columns:105px 1fr 48px;gap:10px;align-items:center;margin:10px 0;font-size:12px}.report-bar-track{height:9px;background:#343434;border-radius:9px;overflow:hidden}.report-bar-fill{height:100%;background:#f58220;border-radius:9px}.history-row{padding:10px 0;border-bottom:1px solid #333}.history-row p{margin:5px 0}\n
