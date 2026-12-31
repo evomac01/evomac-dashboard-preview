@@ -3,12 +3,9 @@
  if(!body)return;
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const say=t=>message.textContent=t;
- const publishMsg=document.getElementById('reportPublishMessage');
- const archive=document.getElementById('reportArchiveRows');
- const athleteSelect=document.getElementById('reportAthlete');
- const form=document.getElementById('publishedReportForm');
- const composer=document.getElementById('reportComposer');
- let athleteList=[];
+ const publishMsg=document.getElementById('reportPublishMessage'),archive=document.getElementById('reportArchiveRows'),athleteSelect=document.getElementById('reportAthlete'),form=document.getElementById('publishedReportForm'),composer=document.getElementById('reportComposer');
+ const detail=document.getElementById('reportDetailDialog');
+ let athleteList=[],reportCache=[];
  const role=()=>document.body.dataset.role||'parent';
  async function load(){
   if(!sb()){say('Koneksi database belum siap.');return}
@@ -37,12 +34,42 @@
   if(!archive||!sb())return;
   const {data,error}=await sb().from('athlete_reports').select('id,athlete_id,period_start,period_end,summary,achievements,published,created_at').order('created_at',{ascending:false});
   if(error){archive.innerHTML='<tr><td colspan="5">Arsip rapor belum dapat dimuat: '+esc(error.message)+'</td></tr>';return}
+  reportCache=data||[];
   const names=new Map(athleteList.map(a=>[a.id,a.full_name]));
-  archive.innerHTML=(data||[]).length?data.map(r=>'<tr><td>'+esc(names.get(r.athlete_id)||'Atlet')+'</td><td>'+esc(r.period_start)+' s.d. '+esc(r.period_end)+'</td><td>'+esc(r.summary||'—')+'</td><td>'+(r.published?'Diterbitkan':'Draft')+'</td><td>'+(role()!=='parent'?(r.published?'<button class="small-action" data-unpublish-report="'+r.id+'">Tarik kembali</button>':'<button class="small-action" data-publish-report="'+r.id+'">Terbitkan</button>'):'—')+'</td></tr>').join(''):'<tr><td colspan="5">Belum ada rapor yang dibuat.</td></tr>';
+  archive.innerHTML=reportCache.length?reportCache.map(r=>'<tr><td>'+esc(names.get(r.athlete_id)||'Atlet')+'</td><td>'+esc(r.period_start)+' s.d. '+esc(r.period_end)+'</td><td>'+esc(r.summary||'—')+'</td><td>'+(r.published?'Diterbitkan':'Draft')+'</td><td><button class="small-action" data-view-report="'+r.id+'">Lihat Rapor</button> '+(role()!=='parent'?(r.published?'<button class="small-action" data-unpublish-report="'+r.id+'">Tarik kembali</button>':'<button class="small-action" data-publish-report="'+r.id+'">Terbitkan</button>'):'')+'</td></tr>').join(''):'<tr><td colspan="5">Belum ada rapor yang dibuat.</td></tr>';
+ }
+ async function openDetail(id){
+  const r=reportCache.find(x=>x.id===id);if(!r)return;
+  const a=athleteList.find(x=>x.id===r.athlete_id);
+  document.getElementById('reportDetailTitle').textContent=a?.full_name||'Rapor Atlet';
+  document.getElementById('reportDetailPeriod').textContent=r.period_start+' sampai '+r.period_end+' · '+(r.published?'Diterbitkan':'Draft');
+  document.getElementById('reportDetailSummary').textContent=r.summary||'Belum ada ringkasan.';
+  document.getElementById('reportDetailAchievements').textContent=r.achievements||'Belum ada pencapaian yang dicatat.';
+  document.getElementById('reportDetailMetrics').innerHTML='<div class="profile-field"><small>ID Atlet</small><b>'+esc(a?.athlete_code||'—')+'</b></div><div class="profile-field"><small>Status rapor</small><b>'+(r.published?'Diterbitkan':'Draft')+'</b></div>';
+  document.getElementById('reportScoreChart').textContent='Memuat skor…';
+  document.getElementById('reportAttendanceHistory').textContent='Memuat kehadiran…';
+  detail.showModal();
+  const [scores,attendance]=await Promise.all([
+   sb().from('arrow_scores').select('total_score,session_id,training_sessions(session_date,title)').eq('athlete_id',r.athlete_id).gte('training_sessions.session_date',r.period_start).lte('training_sessions.session_date',r.period_end).order('session_id'),
+   sb().from('attendance').select('status,session_id,training_sessions(session_date,title)').eq('athlete_id',r.athlete_id).gte('training_sessions.session_date',r.period_start).lte('training_sessions.session_date',r.period_end)
+  ]);
+  const scoreRows=scores.data||[];
+  if(scores.error){document.getElementById('reportScoreChart').textContent='Data skor tidak dapat dimuat: '+scores.error.message}
+  else if(!scoreRows.length){document.getElementById('reportScoreChart').textContent='Belum ada data skor pada periode ini.'}
+  else{
+   const bars=scoreRows.map((x,i)=>{const day=x.training_sessions?.session_date||'Sesi '+(i+1),pct=Math.max(0,Math.min(100,Number(x.total_score)/60*100));return '<div class="report-bar-row"><span>'+esc(day)+'</span><div class="report-bar-track"><div class="report-bar-fill" style="width:'+pct+'%"></div></div><b>'+x.total_score+'/60</b></div>'}).join('');
+   document.getElementById('reportScoreChart').innerHTML=bars;
+  }
+  const attRows=attendance.data||[];
+  const labels={present:'Hadir',permission:'Izin',sick:'Sakit',absent:'Tanpa keterangan'};
+  if(attendance.error)document.getElementById('reportAttendanceHistory').textContent='Data kehadiran tidak dapat dimuat: '+attendance.error.message;
+  else{
+   const present=attRows.filter(x=>x.status==='present').length;
+   document.getElementById('reportAttendanceHistory').innerHTML='<p><b>'+present+' dari '+attRows.length+' sesi hadir</b>'+(attRows.length?' · '+Math.round(present/attRows.length*100)+'%':'')+'</p>'+(attRows.length?attRows.map(x=>'<div class="history-row"><b>'+esc(x.training_sessions?.session_date||'Tanggal tidak tersedia')+' · '+esc(x.training_sessions?.title||'Sesi latihan')+'</b><small>'+esc(labels[x.status]||x.status)+'</small></div>').join(''):'Belum ada catatan kehadiran pada periode ini.');
+  }
  }
  form?.addEventListener('submit',async e=>{
-  e.preventDefault();
-  if(role()==='parent'){publishMsg.textContent='Orang tua tidak dapat membuat rapor.';return}
+  e.preventDefault();if(role()==='parent'){publishMsg.textContent='Orang tua tidak dapat membuat rapor.';return}
   if(!athleteSelect.value){publishMsg.textContent='Pilih atlet terlebih dahulu.';return}
   const d=new FormData(form),start=d.get('period_start'),end=d.get('period_end');
   if(end<start){publishMsg.textContent='Tanggal akhir periode tidak boleh sebelum tanggal mulai.';return}
@@ -54,18 +81,19 @@
   form.reset();publishMsg.textContent='Draft rapor berhasil disimpan.';await loadArchive();
  });
  archive?.addEventListener('click',async e=>{
-  const publishId=e.target.dataset.publishReport,unpublishId=e.target.dataset.unpublishReport;
-  const id=publishId||unpublishId;if(!id)return;
+  const viewId=e.target.dataset.viewReport;
+  if(viewId){await openDetail(viewId);return}
+  const publishId=e.target.dataset.publishReport,unpublishId=e.target.dataset.unpublishReport,id=publishId||unpublishId;
+  if(!id)return;
   const nextPublished=Boolean(publishId);
-  const promptText=nextPublished?'Terbitkan rapor ini? Akun orang tua yang terhubung nantinya dapat membacanya.':'Tarik kembali rapor ini? Statusnya akan menjadi Draft dan tidak lagi tersedia bagi orang tua.';
-  if(!confirm(promptText))return;
+  if(!confirm(nextPublished?'Terbitkan rapor ini? Akun orang tua yang terhubung nantinya dapat membacanya.':'Tarik kembali rapor ini? Statusnya akan menjadi Draft dan tidak lagi tersedia bagi orang tua.'))return;
   const btn=e.target;btn.disabled=true;
   const {error}=await sb().from('athlete_reports').update({published:nextPublished}).eq('id',id);
   if(error){btn.disabled=false;if(publishMsg)publishMsg.textContent=(nextPublished?'Gagal menerbitkan rapor: ':'Gagal menarik kembali rapor: ')+error.message;return}
   if(publishMsg)publishMsg.textContent=nextPublished?'Rapor berhasil diterbitkan.':'Rapor berhasil ditarik kembali dan berstatus Draft.';await loadArchive();
  });
- refresh?.addEventListener('click',load);
- document.getElementById('reloadReportArchive')?.addEventListener('click',loadArchive);
+ document.getElementById('closeReportDetail')?.addEventListener('click',()=>detail.close());
+ refresh?.addEventListener('click',load);document.getElementById('reloadReportArchive')?.addEventListener('click',loadArchive);
  document.querySelectorAll('.nav-link[data-section="reports"]').forEach(x=>x.addEventListener('click',load));
  window.addEventListener('evomac-supabase-ready',load);if(sb())load();
 })();
