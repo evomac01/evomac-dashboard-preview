@@ -141,3 +141,26 @@
  #reportDetailDialog .dialog-actions{display:none!important}
  #reportDetailDialog .profile-history{break-inside:avoid!important;page-break-inside:avoid!important}
 }
+
+/* Final print isolation: remove dashboard layout from print pagination */
+@media print{
+ html,body{height:0!important;min-height:0!important;max-height:0!important;overflow:hidden!important;margin:0!important;padding:0!important}
+ body{position:relative!important}
+ body *{visibility:hidden!important}
+ #reportDetailDialog{
+  visibility:visible!important;
+  display:block!important;
+  position:fixed!important;
+  top:0!important;left:0!important;right:auto!important;bottom:auto!important;
+  width:186mm!important;
+  height:auto!important;
+  max-height:none!important;
+  overflow:visible!important;
+  margin:0!important;
+  padding:0!important;
+  zoom:.72!important;
+  transform:none!important;
+ }
+ #reportDetailDialog *{visibility:visible!important}
+ #reportDetailDialog::before{position:fixed!important;top:50%!important}
+}
