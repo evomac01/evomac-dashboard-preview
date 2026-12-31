@@ -6,6 +6,55 @@
  const publishMsg=document.getElementById('reportPublishMessage'),archive=document.getElementById('reportArchiveRows'),athleteSelect=document.getElementById('reportAthlete'),form=document.getElementById('publishedReportForm'),composer=document.getElementById('reportComposer');
  const detail=document.getElementById('reportDetailDialog');
  let athleteList=[],reportCache=[];
+ let currentReportId=null,signatureDrawing=false,signatureDirty=false;
+ const sigCanvas=document.getElementById('reportSignatureCanvas');
+ const sigCtx=sigCanvas?.getContext('2d');
+ function prepareSignatureCanvas(){
+  if(!sigCanvas||!sigCtx)return;
+  sigCtx.clearRect(0,0,sigCanvas.width,sigCanvas.height);
+  sigCtx.strokeStyle='#171717';sigCtx.lineWidth=5;sigCtx.lineCap='round';sigCtx.lineJoin='round';
+  signatureDirty=false;
+ }
+ function signaturePoint(e){
+  const rect=sigCanvas.getBoundingClientRect();
+  return {x:(e.clientX-rect.left)*sigCanvas.width/rect.width,y:(e.clientY-rect.top)*sigCanvas.height/rect.height};
+ }
+ if(sigCanvas&&sigCtx){
+  prepareSignatureCanvas();
+  sigCanvas.addEventListener('pointerdown',e=>{signatureDrawing=true;signatureDirty=true;sigCanvas.setPointerCapture(e.pointerId);const p=signaturePoint(e);sigCtx.beginPath();sigCtx.moveTo(p.x,p.y)});
+  sigCanvas.addEventListener('pointermove',e=>{if(!signatureDrawing)return;const p=signaturePoint(e);sigCtx.lineTo(p.x,p.y);sigCtx.stroke()});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>sigCanvas.addEventListener(ev,()=>{signatureDrawing=false}));
+ }
+ document.getElementById('clearReportSignature')?.addEventListener('click',prepareSignatureCanvas);
+ async function loadReportSignature(reportId){
+  currentReportId=reportId;
+  const status=document.getElementById('reportSignatureStatus'),input=document.getElementById('reportSignatureInput'),display=document.getElementById('reportSignatureDisplay');
+  input.hidden=true;display.hidden=true;status.textContent='Memuat status tanda tangan…';
+  const {data,error}=await sb().from('athlete_report_signatures').select('coach_name,signature_data,signed_at').eq('report_id',reportId).maybeSingle();
+  if(error){status.textContent='Status tanda tangan belum dapat dimuat: '+error.message;return}
+  if(data){
+   status.textContent='Ditandatangani oleh '+data.coach_name+' pada '+new Date(data.signed_at).toLocaleString('id-ID');
+   display.innerHTML='<img class="report-signature-image" src="'+data.signature_data+'" alt="Tanda tangan '+esc(data.coach_name)+'"><div><b>'+esc(data.coach_name)+'</b><small>Coach / Pelatih EVOMAC · '+esc(new Date(data.signed_at).toLocaleString('id-ID'))+'</small></div>';
+   display.hidden=false;return;
+  }
+  status.textContent='Belum ditandatangani oleh pelatih.';
+  if(role()==='coach'){prepareSignatureCanvas();input.hidden=false}
+ }
+ document.getElementById('saveReportSignature')?.addEventListener('click',async e=>{
+  if(role()!=='coach'||!currentReportId)return;
+  if(!signatureDirty){document.getElementById('reportSignatureStatus').textContent='Silakan bubuhkan tanda tangan terlebih dahulu.';return}
+  const btn=e.currentTarget;btn.disabled=true;
+  const {data:userData}=await sb().auth.getUser();
+  const user=userData?.user;
+  const {data:profile,error:profileError}=await sb().from('profiles').select('full_name').eq('id',user.id).single();
+  if(profileError||!profile){btn.disabled=false;document.getElementById('reportSignatureStatus').textContent='Nama pelatih tidak dapat diverifikasi.';return}
+  const payload={report_id:currentReportId,coach_user_id:user.id,coach_name:profile.full_name||user.email,signature_data:sigCanvas.toDataURL('image/png')};
+  const {error}=await sb().from('athlete_report_signatures').insert(payload);
+  btn.disabled=false;
+  if(error){document.getElementById('reportSignatureStatus').textContent='Gagal menyimpan tanda tangan: '+error.message;return}
+  await loadReportSignature(currentReportId);
+ });
+
  const role=()=>document.body.dataset.role||'parent';
  async function load(){
   if(!sb()){say('Koneksi database belum siap.');return}
@@ -81,7 +130,7 @@
    const avg=key=>levelRows.reduce((s,x)=>s+Number(x[key]||0),0)/levelRows.length;
    levelBox.innerHTML='<p><b>'+levelRows.length+' penilaian terstruktur</b> pada periode ini</p>'+aspects.map(([label,key])=>{const v=avg(key),pct=v/4*100;return '<div class="report-bar-row"><span>'+label+'</span><div class="report-bar-track"><div class="report-bar-fill" style="width:'+pct+'%"></div></div><b>'+v.toFixed(1)+'/4</b></div>'}).join('')+levelRows.map(x=>'<div class="history-row"><b>'+esc(new Date(x.assessed_at+'T00:00:00').toLocaleDateString('id-ID'))+'</b><small>Teknik '+x.technique_score+' · Disiplin '+x.discipline_score+' · Fokus '+x.focus_score+' · Konsistensi '+x.consistency_score+' · Keselamatan '+(x.safety_confirmed?'Dikuasai':'Belum')+'</small><p><small>'+esc(x.notes||'Tanpa catatan tambahan')+'</small></p></div>').join('');
   }
-  const evalRows=evaluations.data||[];
+  await loadReportSignature(r.id);\n  const evalRows=evaluations.data||[];
   const evalBox=document.getElementById('reportDetailEvaluations');
   if(evaluations.error)evalBox.textContent='Evaluasi tidak dapat dimuat: '+evaluations.error.message;
   else evalBox.innerHTML=evalRows.length?evalRows.map(x=>'<div class="history-row"><b>'+esc(new Date(x.created_at).toLocaleDateString('id-ID'))+'</b><p><small><b>Teknik:</b> '+esc(x.technique||'—')+' · <b>Disiplin:</b> '+esc(x.discipline||'—')+'</small></p><p><small><b>Fokus:</b> '+esc(x.focus||'—')+'</small></p><p><small><b>Rekomendasi:</b> '+esc(x.recommendation||'—')+'</small></p></div>').join(''):'Belum ada evaluasi pelatih pada periode ini.';
