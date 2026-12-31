@@ -12,7 +12,7 @@
     const q=(search.value||'').toLowerCase(), st=status.value;
     const list=all.filter(a=>(st==='all'||(a.membership_status|| (a.is_active?'active':'inactive'))===st)&&((a.full_name||'').toLowerCase().includes(q)||(a.athlete_code||'').toLowerCase().includes(q)));
     document.getElementById('athleteCount').textContent=list.length+' atlet ditemukan';
-    rows.innerHTML=list.length?list.map(a=>{const s=a.membership_status||(a.is_active?'active':'inactive');return '<tr><td>'+esc(a.athlete_code||'—')+'</td><td><button class="athlete-name-link" data-profile="'+a.id+'">'+esc(a.full_name)+'</button></td><td>'+esc(a.training_group||a.level||'—')+'</td><td><span class="status-pill '+s+'">'+(label[s]||s)+'</span></td><td><button class="small-action" data-profile="'+a.id+'">Detail</button> <button class="small-action" data-edit="'+a.id+'">Ubah</button> <button class="small-action" data-status="'+a.id+'">Ubah status</button></td></tr>'}).join(''):'<tr><td colspan="5">Belum ada atlet yang cocok.</td></tr>';
+    rows.innerHTML=list.length?list.map(a=>{const s=a.membership_status||(a.is_active?'active':'inactive');return '<tr><td>'+esc(a.athlete_code||'—')+'</td><td><button class="athlete-name-link" data-profile="'+a.id+'">'+esc(a.full_name)+'</button></td><td>'+esc(a.training_group||a.level||'—')+'</td><td><span class="status-pill '+s+'">'+(label[s]||s)+'</span></td><td><button class="small-action" data-profile="'+a.id+'">Detail</button> <button class="small-action" data-edit="'+a.id+'">Ubah</button> <button class="small-action" data-level="'+a.id+'">Atur level</button> <button class="small-action" data-status="'+a.id+'">Ubah status</button></td></tr>'}).join(''):'<tr><td colspan="5">Belum ada atlet yang cocok.</td></tr>';
   }
   function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
   async function load(){
@@ -74,6 +74,17 @@
   }
   rows.addEventListener('click',async e=>{
     if(e.target.dataset.profile){openProfile(e.target.dataset.profile);return;}
+    const levelId=e.target.dataset.level;
+    if(levelId){
+      const a=all.find(x=>x.id===levelId);if(!a)return;
+      const options=['Level 1 - Pengenalan','Level 2 - Dasar','Level 3 - Berkembang','Level 4 - Mahir','Level 5 - Prestasi'];
+      const choice=prompt('Pilih level perkembangan atlet:\\n'+options.map((v,i)=>(i+1)+'. '+v).join('\\n')+'\\n\\nMasukkan angka 1–5:',String(Math.max(1,options.findIndex(v=>v===a.level)+1)));
+      if(choice===null)return;
+      const n=Number(choice);if(!Number.isInteger(n)||n<1||n>5){say('Level harus diisi angka 1 sampai 5.',true);return;}
+      const {error}=await clientReady().from('athletes').update({level:options[n-1]}).eq('id',levelId);
+      if(error)say('Gagal memperbarui level: '+error.message,true);else{say('Level '+a.full_name+' diperbarui menjadi '+options[n-1]+'.');await load();}
+      return;
+    }
     const edit=e.target.dataset.edit, id=e.target.dataset.status||edit;if(!id)return;
     const a=all.find(x=>x.id===id);if(!a)return;
     if(e.target.dataset.edit){const name=prompt('Nama atlet:',a.full_name);if(!name||!name.trim())return;const {error}=await clientReady().from('athletes').update({full_name:name.trim()}).eq('id',id);if(error)say(error.message,true);else{say('Profil diperbarui.');load();}return;}
