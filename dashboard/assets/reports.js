@@ -38,7 +38,7 @@
   const {data,error}=await sb().from('athlete_reports').select('id,athlete_id,period_start,period_end,summary,achievements,published,created_at').order('created_at',{ascending:false});
   if(error){archive.innerHTML='<tr><td colspan="5">Arsip rapor belum dapat dimuat: '+esc(error.message)+'</td></tr>';return}
   const names=new Map(athleteList.map(a=>[a.id,a.full_name]));
-  archive.innerHTML=(data||[]).length?data.map(r=>'<tr><td>'+esc(names.get(r.athlete_id)||'Atlet')+'</td><td>'+esc(r.period_start)+' s.d. '+esc(r.period_end)+'</td><td>'+esc(r.summary||'—')+'</td><td>'+(r.published?'Diterbitkan':'Draft')+'</td><td>'+(role()!=='parent'&&!r.published?'<button class="small-action" data-publish-report="'+r.id+'">Terbitkan</button>':'—')+'</td></tr>').join(''):'<tr><td colspan="5">Belum ada rapor yang dibuat.</td></tr>';
+  archive.innerHTML=(data||[]).length?data.map(r=>'<tr><td>'+esc(names.get(r.athlete_id)||'Atlet')+'</td><td>'+esc(r.period_start)+' s.d. '+esc(r.period_end)+'</td><td>'+esc(r.summary||'—')+'</td><td>'+(r.published?'Diterbitkan':'Draft')+'</td><td>'+(role()!=='parent'?(r.published?'<button class="small-action" data-unpublish-report="'+r.id+'">Tarik kembali</button>':'<button class="small-action" data-publish-report="'+r.id+'">Terbitkan</button>'):'—')+'</td></tr>').join(''):'<tr><td colspan="5">Belum ada rapor yang dibuat.</td></tr>';
  }
  form?.addEventListener('submit',async e=>{
   e.preventDefault();
@@ -54,12 +54,15 @@
   form.reset();publishMsg.textContent='Draft rapor berhasil disimpan.';await loadArchive();
  });
  archive?.addEventListener('click',async e=>{
-  const id=e.target.dataset.publishReport;if(!id)return;
-  if(!confirm('Terbitkan rapor ini? Setelah diterbitkan, akun orang tua yang terhubung dapat membacanya.'))return;
+  const publishId=e.target.dataset.publishReport,unpublishId=e.target.dataset.unpublishReport;
+  const id=publishId||unpublishId;if(!id)return;
+  const nextPublished=Boolean(publishId);
+  const promptText=nextPublished?'Terbitkan rapor ini? Akun orang tua yang terhubung nantinya dapat membacanya.':'Tarik kembali rapor ini? Statusnya akan menjadi Draft dan tidak lagi tersedia bagi orang tua.';
+  if(!confirm(promptText))return;
   const btn=e.target;btn.disabled=true;
-  const {error}=await sb().from('athlete_reports').update({published:true}).eq('id',id);
-  if(error){btn.disabled=false;if(publishMsg)publishMsg.textContent='Gagal menerbitkan rapor: '+error.message;return}
-  if(publishMsg)publishMsg.textContent='Rapor berhasil diterbitkan.';await loadArchive();
+  const {error}=await sb().from('athlete_reports').update({published:nextPublished}).eq('id',id);
+  if(error){btn.disabled=false;if(publishMsg)publishMsg.textContent=(nextPublished?'Gagal menerbitkan rapor: ':'Gagal menarik kembali rapor: ')+error.message;return}
+  if(publishMsg)publishMsg.textContent=nextPublished?'Rapor berhasil diterbitkan.':'Rapor berhasil ditarik kembali dan berstatus Draft.';await loadArchive();
  });
  refresh?.addEventListener('click',load);
  document.getElementById('reloadReportArchive')?.addEventListener('click',loadArchive);
