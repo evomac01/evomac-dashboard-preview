@@ -130,7 +130,8 @@
    const avg=key=>levelRows.reduce((s,x)=>s+Number(x[key]||0),0)/levelRows.length;
    levelBox.innerHTML='<p><b>'+levelRows.length+' penilaian terstruktur</b> pada periode ini</p>'+aspects.map(([label,key])=>{const v=avg(key),pct=v/4*100;return '<div class="report-bar-row"><span>'+label+'</span><div class="report-bar-track"><div class="report-bar-fill" style="width:'+pct+'%"></div></div><b>'+v.toFixed(1)+'/4</b></div>'}).join('')+levelRows.map(x=>'<div class="history-row"><b>'+esc(new Date(x.assessed_at+'T00:00:00').toLocaleDateString('id-ID'))+'</b><small>Teknik '+x.technique_score+' · Disiplin '+x.discipline_score+' · Fokus '+x.focus_score+' · Konsistensi '+x.consistency_score+' · Keselamatan '+(x.safety_confirmed?'Dikuasai':'Belum')+'</small><p><small>'+esc(x.notes||'Tanpa catatan tambahan')+'</small></p></div>').join('');
   }
-  await loadReportSignature(r.id);\n  const evalRows=evaluations.data||[];
+  await loadReportSignature(r.id);
+  const evalRows=evaluations.data||[];
   const evalBox=document.getElementById('reportDetailEvaluations');
   if(evaluations.error)evalBox.textContent='Evaluasi tidak dapat dimuat: '+evaluations.error.message;
   else evalBox.innerHTML=evalRows.length?evalRows.map(x=>'<div class="history-row"><b>'+esc(new Date(x.created_at).toLocaleDateString('id-ID'))+'</b><p><small><b>Teknik:</b> '+esc(x.technique||'—')+' · <b>Disiplin:</b> '+esc(x.discipline||'—')+'</small></p><p><small><b>Fokus:</b> '+esc(x.focus||'—')+'</small></p><p><small><b>Rekomendasi:</b> '+esc(x.recommendation||'—')+'</small></p></div>').join(''):'Belum ada evaluasi pelatih pada periode ini.';
