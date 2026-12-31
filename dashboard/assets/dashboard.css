@@ -28,3 +28,10 @@
  #reportDetailDialog .report-bar-track{background:#ddd!important}
  #reportDetailDialog .report-bar-fill{background:#f47721!important;print-color-adjust:exact}
 }
+
+@media print{
+ html,body{height:auto!important;min-height:0!important;overflow:visible!important}
+ body{margin:0!important;padding:0!important}
+ #reportDetailDialog{margin:0!important;padding:10mm!important;box-sizing:border-box!important;break-inside:avoid!important;page-break-inside:avoid!important}
+ #reportDetailDialog .profile-history,#reportDetailDialog .notice,#reportDetailDialog .profile-grid{break-inside:avoid!important;page-break-inside:avoid!important}
+}
