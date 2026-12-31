@@ -22,22 +22,35 @@
     if(error){say('Data belum dapat dimuat: '+error.message,true);rows.innerHTML='<tr><td colspan="5">Periksa koneksi dan izin database.</td></tr>';return;}
     all=data||[];say('Data tersinkron dari database.');render();
   }
-  document.getElementById('addAthleteButton').addEventListener('click',async()=>{
-    const name=prompt('Nama lengkap atlet:');if(!name||!name.trim())return;
-    const birth=prompt('Tanggal lahir (YYYY-MM-DD), boleh dikosongkan:')||null;
-    const genderInput=prompt('Jenis kelamin: L (Laki-laki) atau P (Perempuan), boleh dikosongkan:')||null;
-    const school=prompt('Asal sekolah, boleh dikosongkan:')||null;
-    const guardian=prompt('Nama orang tua/wali, boleh dikosongkan:')||null;
-    const phone=prompt('Nomor WhatsApp orang tua/wali, boleh dikosongkan:')||null;
-    const joined=prompt('Tanggal pertama bergabung (YYYY-MM-DD), kosong = hari ini:')||null;
-    const group=prompt('Kelompok latihan, boleh dikosongkan:')||null;
-    const level=prompt('Level panahan, boleh dikosongkan:')||null;
-    if(genderInput&&!['L','P','l','p'].includes(genderInput.trim())){say('Jenis kelamin isi L atau P.',true);return;}
-    const sb=clientReady();
-    const payload={full_name:name.trim(),birth_date:birth||null,gender:genderInput?genderInput.trim().toUpperCase():null,school:school||null,guardian_name:guardian||null,guardian_phone:phone||null,joined_at:joined||undefined,training_group:group||null,level:level||null,is_active:true,membership_status:'active'};
+  const dialog=document.getElementById('athleteDialog');
+  const form=document.getElementById('athleteForm');
+  document.getElementById('addAthleteButton').addEventListener('click',()=>dialog.showModal());
+  document.getElementById('closeAthleteDialog').addEventListener('click',()=>dialog.close());
+  document.getElementById('cancelAthlete').addEventListener('click',()=>dialog.close());
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const data=new FormData(form);
+    const name=String(data.get('full_name')||'').trim();
+    if(!name){say('Nama atlet wajib diisi.',true);return;}
+    const payload={
+      full_name:name,
+      birth_date:data.get('birth_date')||null,
+      gender:data.get('gender')||null,
+      school:String(data.get('school')||'').trim()||null,
+      guardian_name:String(data.get('guardian_name')||'').trim()||null,
+      guardian_phone:String(data.get('guardian_phone')||'').trim()||null,
+      joined_at:data.get('joined_at')||undefined,
+      training_group:String(data.get('training_group')||'').trim()||null,
+      level:String(data.get('level')||'').trim()||null,
+      is_active:true,
+      membership_status:'active'
+    };
     if(!payload.joined_at)delete payload.joined_at;
-    const {error}=await sb.from('athletes').insert(payload);
-    if(error){say('Gagal menyimpan atlet: '+error.message,true);return;}say('Atlet berhasil ditambahkan.');load();
+    const button=form.querySelector('button[type="submit"]');button.disabled=true;button.textContent='Menyimpan…';
+    const {data:created,error}=await clientReady().from('athletes').insert(payload).select('id,athlete_code,full_name').single();
+    button.disabled=false;button.textContent='Simpan Atlet';
+    if(error){say('Gagal menyimpan atlet: '+error.message,true);return;}
+    dialog.close();form.reset();say('Berhasil menyimpan '+created.full_name+' ('+created.athlete_code+').');await load();
   });
   rows.addEventListener('click',async e=>{
     const edit=e.target.dataset.edit, id=e.target.dataset.status||edit;if(!id)return;
