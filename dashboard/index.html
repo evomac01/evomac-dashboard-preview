@@ -36,4 +36,11 @@
 <div id="scoringMessage" class="muted" aria-live="polite"></div>
 <div class="panel athlete-panel"><div class="panel-heading"><div><p class="eyebrow">DAFTAR SKOR</p><h3 id="scoreCount">Pilih sesi latihan</h3></div><button class="primary-button" id="saveScores" type="button">Simpan Semua Skor</button></div><div class="table-wrap"><table class="athlete-table"><thead><tr><th>Atlet</th><th>Panah 1</th><th>Panah 2</th><th>Panah 3</th><th>Panah 4</th><th>Panah 5</th><th>Panah 6</th><th>Total / 60</th></tr></thead><tbody id="scoreRows"><tr><td colspan="8">Pilih sesi latihan untuk memuat atlet.</td></tr></tbody></table></div></div>
 </section>
-</main></div><script defer src="./assets/scoring.js?v=20261231-1"></script></body></html>
+<section class="content" id="reports" hidden>
+<div class="welcome-row"><div><p class="eyebrow orange">PERKEMBANGAN ATLET</p><h2>Rapor Atlet<span class="orange">.</span></h2><p class="muted">Ringkasan kehadiran dan perkembangan skor dari sesi latihan yang tercatat.</p></div><button class="small-action" id="refreshReports" type="button">Muat ulang</button></div>
+<div class="notice"><span class="notice-icon">i</span><div><b>Data berdasarkan catatan latihan</b><p>Rapor ini menghitung kehadiran dan skor enam anak panah yang tersimpan. Catatan evaluasi pelatih akan ditambahkan pada tahap berikutnya.</p></div></div>
+<div id="reportMessage" class="muted" aria-live="polite">Memuat rapor…</div>
+<div class="panel athlete-panel"><div class="panel-heading"><div><p class="eyebrow">RINGKASAN PER ATLET</p><h3 id="reportCount">Memuat data…</h3></div></div><div class="table-wrap"><table class="athlete-table"><thead><tr><th>Atlet</th><th>Sesi dinilai</th><th>Rata-rata skor</th><th>Skor tertinggi</th><th>Kehadiran</th><th>Persentase hadir</th></tr></thead><tbody id="reportRows"><tr><td colspan="6">Memuat data rapor…</td></tr></tbody></table></div></div>
+</section>
+
+</main></div><script defer src="./assets/scoring.js?v=20261231-1"></script><script defer src="./assets/reports.js?v=20261231-1"></script></body></html>
