@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111111"><title>Dashboard EVOMAC</title><link rel="stylesheet" href="./assets/dashboard.css?v=20261231-print3"><script defer src="./assets/supabase-config.js"></script><script defer src="./assets/supabase-client.js"></script><script defer src="./assets/dashboard-auth.js"></script><script defer src="./assets/dashboard.js?v=20261231-2"></script><script defer src="./assets/athletes.js?v=20261231-4"></script><script defer src="./assets/training.js?v=20261231-2"></script></head>
 <body><div class="app-shell">
-<aside class="sidebar" id="sidebar"><a class="brand" href="../index.html"><img class="brand-logo" src="./assets/evomac-logo.png.png" alt="Logo EVOMAC"><span><b>EVOMAC</b><small>INTEGRATED SYSTEM</small></span></a><div class="workspace-label">WORKSPACE</div>
+<aside class="sidebar" id="sidebar"><a class="brand" href="../index.html"><img class="brand-logo" src="./assets/evomac-brand.jpg" alt="Logo EVOMAC"><span><b>EVOMAC</b><small>INTEGRATED SYSTEM</small></span></a><div class="workspace-label">WORKSPACE</div>
 <nav class="nav-list" aria-label="Navigasi dashboard">
 <a class="nav-link active" href="#overview" data-section="overview"><span>▦</span> Ringkasan</a><a class="nav-link" href="#athletes" data-section="athletes"><span>♙</span> Data Atlet</a><a class="nav-link" href="#training" data-section="training"><span>◎</span> Latihan & Absensi</a><a class="nav-link" href="#scoring" data-section="scoring"><span>🎯</span> Skoring Panahan</a><a class="nav-link" href="#reports" data-section="reports"><span>▤</span> Rapor Atlet</a><a class="nav-link" href="#evaluations" data-section="evaluations"><span>✎</span> Evaluasi Pelatih</a><a class="nav-link" href="#events" data-section="events"><span>⚑</span> Event & Prestasi</a><a class="nav-link" href="#payments" data-section="payments"><span>◇</span> Pembayaran</a>
 <div class="workspace-label nav-admin-label">PENGELOLAAN</div><a class="nav-link admin-only" href="#coaches" data-section="coaches"><span>♧</span> Pelatih & Pengguna</a><a class="nav-link admin-only" href="#settings" data-section="settings"><span>⚙</span> Pengaturan</a></nav>
@@ -63,7 +63,7 @@
 </form><p id="reportPublishMessage" class="muted" aria-live="polite"></p>
 </div>
 <dialog id="reportDetailDialog" class="athlete-dialog profile-dialog">
-<div class="print-report-brand"><img class="print-brand-logo" src="./assets/evomac-logo.png.png" alt="Logo EVOMAC"><div><strong>EVOMAC</strong><span>EVOLUTION MEDURO ARCHERY CENTRE · SUMENEP</span></div><div class="print-report-label">RAPOR<br>PERKEMBANGAN ATLET</div></div>
+<div class="print-report-brand"><img class="print-brand-logo" src="./assets/evomac-brand.jpg" alt="Logo EVOMAC"><div><strong>EVOMAC</strong><span>EVOLUTION MEDURO ARCHERY CENTRE · SUMENEP</span></div><div class="print-report-label">RAPOR<br>PERKEMBANGAN ATLET</div></div>
 <div class="dialog-head"><div><p class="eyebrow orange">RAPOR PERKEMBANGAN ATLET</p><h3 id="reportDetailTitle">Detail Rapor</h3><p class="muted" id="reportDetailPeriod"></p></div><button type="button" class="small-action" id="closeReportDetail">Tutup</button></div>
 <div class="notice"><span class="notice-icon">i</span><div><b>Ringkasan perkembangan</b><p id="reportDetailSummary">—</p></div></div>
 <div class="profile-grid" id="reportDetailMetrics"></div>
