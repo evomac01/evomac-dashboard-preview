@@ -184,3 +184,6 @@
 .login-brand .brand-logo{width:76px;height:76px;flex-basis:76px;padding:3px}
 #reportDetailDialog .print-brand-logo{width:48px;height:48px;object-fit:contain;background:#f3f3f3;border-radius:5px}
 @media print{#reportDetailDialog::before{background-image:url("./evomac-brand.jpg")!important}}
+
+/* Parent portal cards */
+.parent-athlete-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:16px 0}.parent-athlete-card{background:var(--panel,#191919);border:1px solid var(--line,#333);border-radius:12px;padding:16px}.parent-athlete-card h3{margin:0 0 8px}.parent-athlete-card p{margin:5px 0;color:var(--muted,#999);font-size:13px}.parent-athlete-card b{color:#ff8617}
