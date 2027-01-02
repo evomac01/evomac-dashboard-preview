@@ -77,7 +77,7 @@
 .print-brand-logo{display:none}
 @media print{
  #reportDetailDialog{position:relative!important;overflow:hidden!important}
- #reportDetailDialog::before{content:"";position:fixed;z-index:0;pointer-events:none;top:50%;left:50%;width:36%;height:30%;transform:translate(-50%,-50%);background-image:url("./evomac-logo.png.png");background-repeat:no-repeat;background-position:center;background-size:contain;opacity:.07;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #reportDetailDialog::before{content:"";position:fixed;z-index:0;pointer-events:none;top:50%;left:50%;width:36%;height:30%;transform:translate(-50%,-50%);background-image:url("./evomac-brand.jpg");background-repeat:no-repeat;background-position:center;background-size:contain;opacity:.07;print-color-adjust:exact;-webkit-print-color-adjust:exact}
  #reportDetailDialog>*{position:relative;z-index:1}
  #reportDetailDialog .print-brand-logo{display:block!important;width:48px;height:48px;object-fit:contain;flex:0 0 48px}
  #reportDetailDialog .print-brand-mark{display:none!important}
@@ -178,3 +178,9 @@
 
 /* EVOMAC official brand logo */
 .brand-logo{display:block;width:58px;height:58px;object-fit:contain;flex:none;border-radius:8px;background:#f3f3f3}.login-logo{width:84px;height:84px}.print-brand-logo{object-fit:contain;background:#f3f3f3;border-radius:5px}
+
+/* Consistent official EVOMAC identity on login, workspace and printed reports */
+.brand-logo{object-fit:contain;object-position:center;background:#f3f3f3;border-radius:7px}
+.login-brand .brand-logo{width:76px;height:76px;flex-basis:76px;padding:3px}
+#reportDetailDialog .print-brand-logo{width:48px;height:48px;object-fit:contain;background:#f3f3f3;border-radius:5px}
+@media print{#reportDetailDialog::before{background-image:url("./evomac-brand.jpg")!important}}
