@@ -11,6 +11,8 @@
       const label=document.getElementById("accountLabel");
       if(label)label.textContent=(profile.full_name||data.session.user.email)+" · "+role.toUpperCase();
       document.querySelectorAll(".admin-only").forEach(el=>el.hidden=role!=="admin");
+      document.querySelectorAll(".parent-only").forEach(el=>el.hidden=role!=="parent");
+      if(role==="parent"){document.querySelectorAll(".nav-link:not(.parent-only)").forEach(el=>el.hidden=true);const portal=document.getElementById("parentPortal");if(portal){portal.hidden=false;portal.style.display="block";}document.querySelectorAll("main .content").forEach(el=>{if(el.id!=="parentPortal"){el.hidden=true;el.style.display="none";}});const title=document.getElementById("pageTitle");if(title)title.textContent="Portal Orang Tua";}
       const title=document.getElementById("roleTitle");
       const desc=document.getElementById("roleDescription");
       if(title)title.textContent=role==="admin"?"Admin EVOMAC":role==="coach"?"Pelatih EVOMAC":"Orang Tua Atlet";
