@@ -24,7 +24,7 @@
   rows.innerHTML=reportList.length?reportList.map(r=>'<tr><td>'+esc(names.get(r.athlete_id)||'Atlet')+'</td><td>'+esc(r.period_start)+' s.d. '+esc(r.period_end)+'</td><td>'+esc(r.summary||'—')+'</td><td><button class="small-action" type="button" data-parent-report="'+esc(r.id)+'">Lihat Rapor</button></td></tr>').join(''):'<tr><td colspan="4">Belum ada rapor yang diterbitkan untuk anak Anda.</td></tr>';
   say(list.length+' anak terhubung · '+reportList.length+' rapor diterbitkan.');
  }
- rows.addEventListener('click',e=>{const id=e.target.dataset.parentReport;if(id)location.hash='reports';});
+ rows.addEventListener('click',e=>{const id=e.target.dataset.parentReport;if(!id)return;const nav=document.querySelector('.nav-link[data-section=\"reports\"]');if(nav)nav.click();window.setTimeout(()=>{document.querySelector('[data-view-report=\"'+CSS.escape(id)+'\"]')?.click()},900);});
  document.getElementById('refreshParentPortal')?.addEventListener('click',load);
  window.addEventListener('evomac-supabase-ready',load);if(sb())load();
  document.querySelectorAll('.nav-link[data-section="parentPortal"]').forEach(x=>x.addEventListener('click',load));
